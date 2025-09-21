@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniSync - Student Portal</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        /* Color Variables */
+        :root {
+            --primary: #3498db;
+            --secondary: #2ecc71;
+            --accent: #e74c3c;
+            --light: #f9f9f9;
+            --dark: #2c3e50;
+            --gray: #95a5a6;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--dark);
+            padding: 10px;
+            top: 60px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .nav-links li {
+            margin: 5px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            display: block;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--primary);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+        
+        .welcome {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        
+        .welcome span {
+            color: var(--primary);
+        }
+        
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* Today's Classes */
+        .class-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .class-item:last-child {
+            border-bottom: none;
+        }
+        
+        .class-subject {
+            font-weight: bold;
+        }
+        
+        .class-time {
+            color: var(--gray);
+            font-size: 14px;
+        }
+        
+        .class-location {
+            color: var(--primary);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        /* Upcoming Events */
+        .event-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .event-item:last-child {
+            border-bottom: none;
+        }
+        
+        .event-title {
+            font-weight: bold;
+        }
+        
+        .event-date {
+            color: var(--gray);
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        /* Profile Section */
+        .profile-detail {
+            margin-bottom: 15px;
+        }
+        
+        .detail-label {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        .detail-value {
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        
+        /* Responsive */
+        @media (min-width: 768px) {
+            .dashboard {
+                display: flex;
+                gap: 20px;
+            }
+            
+            .main-content {
+                flex: 2;
+            }
+            
+            .sidebar {
+                flex: 1;
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .nav-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">Uni<span>Sync</span></div>
+        <div class="user-info">
+            Hello, <span>Siri Chandana</span>! | 
+            <span id="current-date">Wed, Sep 21, 2023</span> |
+            <span id="current-time">15:31</span>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#" class="active">Dashboard</a></li>
+            <li><a href="#">Profile</a></li>
+            <li><a href="#">Attendance</a></li>
+            <li><a href="#">Schedule</a></li>
+            <li><a href="#">Resources</a></li>
+            <li><a href="#">Videos</a></li>
+            <li><a href="#">Career</a></li>
+            <li><a href="#">Performance</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <div class="welcome">Welcome to your <span>Student Dashboard</span></div>
+        
+        <div class="dashboard">
+            <div class="main-content">
+                <!-- Today's Classes -->
+                <div class="card">
+                    <div class="card-title">Today's Classes</div>
+                    <div class="class-item">
+                        <div class="class-subject">Data Structures</div>
+                        <div class="class-time">9:00 AM - 10:30 AM</div>
+                        <div class="class-location">Room 302</div>
+                    </div>
+                    <div class="class-item">
+                        <div class="class-subject">Artificial Intelligence</div>
+                        <div class="class-time">11:00 AM - 12:30 PM</div>
+                        <div class="class-location">Room 405</div>
+                    </div>
+                    <div class="class-item">
+                        <div class="class-subject">Web Development</div>
+                        <div class="class-time">2:00 PM - 3:30 PM</div>
+                        <div class="class-location">Lab 203</div>
+                    </div>
+                </div>
+                
+                <!-- Attendance Summary -->
+                <div class="card">
+                    <div class="card-title">Attendance Summary</div>
+                    <div style="display: flex; justify-content: space-around; text-align: center;">
+                        <div>
+                            <div style="font-size: 14px; color: var(--gray);">Overall</div>
+                            <div style="font-size: 24px; font-weight: bold; color: #2ecc71;">85%</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 14px; color: var(--gray);">Present</div>
+                            <div style="font-size: 24px; font-weight: bold;">102/120</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 14px; color: var(--gray);">Absent</div>
+                            <div style="font-size: 24px; font-weight: bold; color: #e74c3c;">18/120</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <!-- Upcoming Events -->
+                <div class="card">
+                    <div class="card-title">Upcoming Events</div>
+                    <div class="event-item">
+                        <div class="event-title">Midterm Exams</div>
+                        <div class="event-date">Starts: Oct 25, 2023</div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-title">Project Submission</div>
+                        <div class="event-date">Due: Oct 20, 2023</div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-title">Holiday - Diwali</div>
+                        <div class="event-date">Nov 12, 2023</div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="card">
+                    <div class="card-title">Quick Actions</div>
+                    <div class="event-item">
+                        <div class="event-title">Download Notes</div>
+                        <div class="event-date">Data Structures</div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-title">View Assignment</div>
+                        <div class="event-date">Web Development</div>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-title">Submit Feedback</div>
+                        <div class="event-date">Course Survey</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Profile Section -->
+        <div class="card">
+            <div class="card-title">Student Profile</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 30px;">
+                <div>
+                    <div class="profile-detail">
+                        <div class="detail-label">Full Name</div>
+                        <div class="detail-value">Siri Chandana</div>
+                    </div>
+                    <div class="profile-detail">
+                        <div class="detail-label">Roll Number</div>
+                        <div class="detail-value">23BQ1A12C4</div>
+                    </div>
+                    <div class="profile-detail">
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value">23bq1a12c4@vth.net</div>
+                    </div>
+                    <div class="profile-detail">
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value">6501241643</div>
+                    </div>
+                </div>
+                <div>
+                    <div class="profile-detail">
+                        <div class="detail-label">Current Semester</div>
+                        <div class="detail-value">3-1</div>
+                    </div>
+                    <div class="profile-detail">
+                        <div class="detail-label">Section</div>
+                        <div class="detail-value">Section C</div>
+                    </div>
+                    <div class="profile-detail">
+                        <div class="detail-label">Branch</div>
+                        <div class="detail-value">Information Technology</div>
+                    </div>
+                    <div class="profile-detail">
+                        <div class="detail-label">Academic Year</div>
+                        <div class="detail-value">2023-2027</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Update date and time
+        function updateDateTime() {
+            const now = new Date();
+            const timeElement = document.getElementById('current-time');
+            const dateElement = document.getElementById('current-date');
+            
+            // Format time
+            const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+            
+            // Format date
+            const options = { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' };
+            const date = now.toLocaleDateString('en-US', options);
+            
+            timeElement.textContent = time;
+            dateElement.textContent = date;
+        }
+        
+        // Initial call
+        updateDateTime();
+        
+        // Update every minute
+        setInterval(updateDateTime, 60000);
+        
+        // Simple navigation
+        document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function() {
+        // highlight the clicked link
+        document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+
+</script>
+</body>
+</html>
